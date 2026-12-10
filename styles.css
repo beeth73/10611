@@ -491,6 +491,7 @@ section { margin-bottom: 4rem; }
     transition: opacity 0.2s;
 }
 .project-link:hover { opacity: 0.85; }
+.project-link + .project-link { margin-left: 0.5rem; margin-top: 0.5rem; }
 
 
 /* ── 11. PUBLICATION BADGE ───────────────────────────────────── */
@@ -755,6 +756,15 @@ section { margin-bottom: 4rem; }
     main { padding: 1rem 3%; }
 }
 
+/* High zoom / very short screens: the fixed header + terminal + footer layout
+   would leave no room for content, so let the whole page scroll (WCAG 1.4.10) */
+@media (max-height: 420px) {
+    html { overflow: auto; }
+    body { position: static; display: block; overflow: visible; padding-bottom: 0; }
+    .terminal-body { overflow: visible; }
+    #site-footer { position: static; height: auto; min-height: var(--footer-height); flex-wrap: wrap; }
+}
+
 /* ── 18. THOMAS (decorative husky mascot) ───────────────────── */
 #thomas {
     position: fixed; top: 0; left: 0;
@@ -824,8 +834,98 @@ section { margin-bottom: 4rem; }
     #thomas-controls button { font-size: 0.68rem; padding: 0.35rem 0.3rem; }
     .tc-verb { display: none; }   /* the button's aria-label still says "Dismiss/Call Thomas" */
 }
+/* Narrowest phones: keep the name clear of the theme switch and the clocks on screen */
+@media (max-width: 400px) {
+    .header-name { font-size: 1.05em; }
+    #site-footer { gap: 0.4rem; padding: 0 0.5rem; }
+    #footer-clock { gap: 0.35rem; }
+}
 @media print { #thomas, #thomas-controls { display: none; } }
 
+
+/* ── 19. ENTRANCE ANIMATIONS ────────────────────────────────── */
+.reveal-pending { opacity: 0; }
+.reveal-in { animation: card-in 0.5s ease-out both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* Terminal cursor after the name: blinks for 5 seconds, then stays still (WCAG 2.2.2) */
+.header-name::after {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 1em;
+    margin-left: 0.15em;
+    vertical-align: text-bottom;
+    background: currentColor;
+}
+header:not(.unloaded) .header-name::after { animation: cursor-blink 1s steps(1) 5; }
+@keyframes cursor-blink { 50% { opacity: 0; } }
+
+@media print { .reveal-pending { opacity: 1; } }
+
+/* ── 20. PHONE MENU ─────────────────────────────────────────── */
+#nav-toggle { display: none; }
+@media (max-width: 600px) {
+    header { gap: 0.5rem; padding-top: 0.75rem; padding-bottom: 0.25rem; }
+    #nav-toggle:not([hidden]) {
+        display: inline-block;
+        min-height: 2.25rem;
+        padding: 0.25rem 0.75rem;
+        font: inherit;
+        font-size: 0.9rem;
+        color: var(--accent-color);
+        background: none;
+        border: 1px solid var(--accent-color);
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    #nav-toggle[aria-expanded="false"]:not([hidden]) ~ nav { display: none; }
+}
+
+/* ── 21. RED BUTTON AND CONTACT LINKS ───────────────────────── */
+button.terminal-button {
+    border: 0;
+    cursor: pointer;
+    /* 24px target around a 12px dot (WCAG 2.5.8) */
+    box-sizing: content-box;
+    padding: 6px;
+    margin: -6px;
+    background-clip: content-box;
+}
+.terminal-body[hidden] { display: none; }
+.terminal-window { position: relative; }
+/* loaded but out of sight until the red button is pressed */
+.prank.dormant { position: absolute; left: 0; bottom: 0; width: 320px; max-width: 100%; height: 200px; opacity: 0; pointer-events: none; z-index: -1; }
+@media print { .prank { display: none; } }
+.prank {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+    border-radius: 0 0 7px 7px;
+    overflow: hidden;
+}
+.prank iframe { flex: 1; width: 100%; min-height: 200px; border: 0; }
+.prank-back {
+    font: inherit;
+    font-weight: bold;
+    padding: 0.75rem;
+    color: #000;
+    background: #27c93f;
+    border: 0;
+    cursor: pointer;
+}
+.prank-sound { background: #ffbd2e; }
+.prank-sound[hidden] { display: none; }
+.prank-back:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.rickrolled #thomas { visibility: hidden; }   /* don't cover the performance */
+
+.social-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+.social-links a { margin-right: 0; white-space: nowrap; }
+
+/* Narrow screens have no room for "follow", which needs a mouse anyway */
+@media (max-width: 480px) { #thomas-follow { display: none; } }
 
 /* ── 17. FORCED COLORS (Windows High Contrast) ───────────────── */
 @media (forced-colors: active) {

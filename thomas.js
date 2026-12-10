@@ -172,8 +172,9 @@
         last = performance.now();
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(tick);
+        scheduleIdle();
     }
-    function hide() { cancelAnimationFrame(raf); clearTimeout(bubbleTimer); bubble.hidden = true; el.hidden = true; }
+    function hide() { cancelAnimationFrame(raf); clearTimeout(idleTimer); clearTimeout(bubbleTimer); bubble.hidden = true; el.hidden = true; }
 
     function sync() {
         var label = enabled ? "Dismiss Thomas" : "Call Thomas";
@@ -189,14 +190,14 @@
     btnT.addEventListener("click", function () {
         enabled = !enabled;
         put("thomas", enabled ? "on" : "off");
-        if (enabled) { show(); setTimeout(function () { say("I'm back! Miss me?", 3200); }, 300); } else hide();
+        if (enabled) { show(); setTimeout(function () { say(pick(BACK), 4500); }, 300); } else hide();
         sync();
     });
     btnF.addEventListener("click", function () {
         follow = !follow;
         put("thomasFollow", follow ? "1" : "0");
         sync();
-        say(follow ? "I'll tag along, but I'm keeping my distance!" : "Free to roam again!", 3200);
+        say(pick(follow ? FOLLOW_ON : FOLLOW_OFF), 4000);
     });
 
     if (canHover) {
@@ -215,7 +216,7 @@
        Decorative flavour text (aria-hidden with the rest of Thomas).
        Add or edit lines in RULES: [regex tested against the item's title, [lines]].
        ─────────────────────────────────────────────────────────── */
-    var bubbleTimer = 0;
+    var bubbleTimer = 0, idleTimer = 0;
 
     function placeBubble() {
         if (bubble.hidden) return;
@@ -227,7 +228,9 @@
     }
 
     function say(text, ms) {
-        if (!enabled || el.hidden) return;
+        if (!text || !enabled || el.hidden) return;
+        heard[text] = 1;
+        try { sessionStorage.setItem("thomasHeard", JSON.stringify(heard)); } catch (e) { /* ignore */ }
         clearTimeout(bubbleTimer);
         bubble.textContent = text;
         bubble.hidden = false;
@@ -235,50 +238,248 @@
         void bubble.offsetWidth;
         bubble.classList.add("pop");
         placeBubble();
-        ms = ms || Math.min(7000, Math.max(2600, 1800 + text.length * 55));
+        ms = ms || Math.min(10000, Math.max(2600, 1800 + text.length * 55));
         pause = performance.now() + ms;   // stands still while talking (fleeing still wins)
         bubbleTimer = setTimeout(function () { bubble.hidden = true; }, ms);
     }
 
-    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    // A line is said at most once per visit (remembered across reloads in the tab).
+    // When a topic has nothing new left, Thomas simply stays quiet.
+    var heard = {};
+    try { heard = JSON.parse(sessionStorage.getItem("thomasHeard")) || {}; } catch (e) { /* ignore */ }
+
+    function pick(list) {
+        var fresh = list.filter(function (line) { return !heard[line]; });
+        return fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : null;
+    }
+
+    // Thomas is the portfolio's guide: every line should tell the visitor something
+    // true about Bhushan or the work on the page. Keep it in step with index.html.
+    var AWS = [
+        "Bhushan is an AWS Academy graduate in Cloud Architecting. Credly verifies it!",
+        "This badge covers designing systems on AWS. Click it to check it's real.",
+        "Cloud Architecting, from AWS Academy. My amigo plans before building."
+    ];
+    var GCP = [
+        "The Google Cloud Engineering Certificate, verified on Credly.",
+        "AWS and now Google Cloud: my amigo is at home on more than one cloud.",
+        "A newer one! Google Cloud engineering. Click the badge to verify it."
+    ];
 
     var RULES = [
-        [/netfortress/,        ["Hardening real login systems? Respect!", "Biometrics AND API security. Clever!"]],
-        [/oil and natural gas|ongc/, ["Intrusion detection on 2M+ records. Big dog stuff!", "Catching attackers at ONGC. That's cool!"]],
-        [/innovation council|iic/,   ["Patents and big ideas. Very official!"]],
-        [/tisd/,               ["A tutor that never leaves your laptop. Privacy first!", "On-device AI for students. That's cool!"]],
-        [/gemma/,              ["A whole AI agent on a laptop? That's cool!", "Local AI, zero cloud. Nice!"]],
-        [/mendikot/,           ["AlphaZero from scratch for a card game? That's cool!", "It learned by playing itself. Smart pup!"]],
-        [/anatomy|cve-2025/,   ["A CVSS 9.8 teardown. That's one serious bug!", "Path traversal, explained properly. Nice!"]],
-        [/network intrusion/,  ["Sniffing out zero-days with ML. My kind of work!", "Machine learning on 2M+ records. That's cool!"]],
-        [/harvard|cs50/,       ["Harvard CS50! That took effort!"]],
-        [/kill chain/,         ["Know every stage of the attack. Smart!"]],
-        [/osint/,              ["Sniffing out public info. I'm good at that too!"]],
-        [/offensive/,          ["Ethical hacking, the good kind!"]],
-        [/recon/,              ["Scout first, act second. Wise!"]],
-        [/aws/,                ["An AWS badge? That took effort!", "Cloud architect in training. Nice!"]],
-        [/^> languages/,       ["So many languages! I only know woof."]],
-        [/^> security/,        ["Kali Linux, Burp Suite... fancy!"]],
-        [/^> ai/,              ["Neural nets! Can they fetch?"]],
-        [/^> web/,             ["Full stack. Good human!"]],
-        [/github/,             ["Fetch the code!", "Where the good code lives!"]],
-        [/linkedin/,           ["Say hi, professionally!"]],
-        [/^email/,             ["Tell Bhushan that Thomas says hi!"]],
-        [/latest post/,        ["Fresh reading!"]],
-        [/archive/,            ["So many posts to sniff through!"]],
-        [/home/,               ["Back to the blog home!"]],
-        [/rss/,                ["Subscribe! Treats for your reader."]]
+        [/benchmarking resilience/, [
+            "Bhushan is first author of this 2026 paper on defending image classifiers.",
+            "It introduces the Asymmetric Latent Purifier, which disrupts adversarial noise.",
+            "On CIFAR-10 under attack, accuracy recovers from 0% to 32.06%."
+        ]],
+        [/google scholar/, [
+            "Google Scholar lists Bhushan's research.",
+            "For the academic side of my amigo, look here."
+        ]],
+        [/netfortress/, [
+            "Bhushan was a Cybersecurity Research Intern at NetFortress in June 2026.",
+            "Remote research and product work on cybersecurity and AI infrastructure.",
+            "At NetFortress: testing, technical documentation and reports."
+        ]],
+        [/oil and natural gas|ongc/, [
+            "At ONGC, Bhushan built a machine-learning system that spots network intrusions.",
+            "ONGC internship: 2M+ network records, RandomForest and XGBoost. Big dog stuff!",
+            "Old signature rules miss new attacks. Bhushan's ONGC work went after those."
+        ]],
+        [/innovation council|iic/, [
+            "Bhushan coordinates IPR activities at the college Innovation Council.",
+            "Helping fellow students with patents and taking research to market.",
+            "Since April 2026, my amigo has helped protect student inventions."
+        ]],
+        [/tisd/, [
+            "TISD-Edu-AI is a tutor for Grades 1 to 10 that runs entirely on a Mac.",
+            "It learned from 4,656 pages of NCERT and encyclopedia content. No data leaves!",
+            "About 41 tokens a second, all on-device. The code is on GitHub."
+        ]],
+        [/headless|zero-trust/, [
+            "Bhushan runs a headless Kali laptop from a Mac, over an encrypted WireGuard mesh.",
+            "No exposed ports, and 9 ms latency when verified. Tidy networking!",
+            "It stays awake 24/7 and survives changing networks. The write-up is on GitHub."
+        ]],
+        [/gemma/, [
+            "gemma-m4-agent is Bhushan's local AI agent, running Gemma on an M4 Mac.",
+            "Its long-term memory lives on an external drive, so it survives restarts.",
+            "Replies stream live, with web search to keep answers grounded."
+        ]],
+        [/mendikot/, [
+            "MendikotZero plays the Indian card game Mendikot, using the AlphaZero method.",
+            "Bhushan built it from scratch: tree search guided by a neural network.",
+            "It taught itself by self-play, with no human games. Code and paper inside!"
+        ]],
+        [/anatomy|cve-2025/, [
+            "Bhushan's CS50 final project dissects CVE-2025-61882, scored 9.8 out of 10.",
+            "It explains a path traversal flaw in Oracle Agile PLM, and how to defend it.",
+            "There's a video walkthrough. Hit 'Watch Analysis'!"
+        ]],
+        [/network intrusion/, [
+            "This NIDS looks for new and zero-day attacks using machine learning.",
+            "Random Forest with SMOTE balanced catching attacks against false alarms.",
+            "Built on the UNSW-NB15 dataset. Sniffing out intruders, my kind of work!"
+        ]],
+        [/harvard|cs50/, [
+            "Harvard's CS50 Cybersecurity: systems, web security and cryptography.",
+            "Bhushan's capstone for this one was a deep dive into a critical CVE."
+        ]],
+        [/kill chain/, [
+            "This one is about spotting and stopping each stage of a cyber attack.",
+            "From reconnaissance to data theft, my amigo studies the whole chain."
+        ]],
+        [/osint/, [
+            "OSINT: gathering and analysing information that's already public.",
+            "Bhushan trained in open-source intelligence. I only sniff, legally!"
+        ]],
+        [/offensive/, [
+            "Offensive Security Ops: penetration testing and vulnerability assessment.",
+            "Ethical hacking is one of Bhushan's main interests."
+        ]],
+        [/recon/, [
+            "Network discovery, port scanning and service enumeration basics.",
+            "Know what's on a network before defending it. That's this certificate."
+        ]],
+        [/aws/, AWS],
+        [/google cloud/, GCP],
+        [/^> languages/, [
+            "Bhushan writes Python, JavaScript, TypeScript, C, C++, Java and SQL.",
+            "Python powers most of the AI and security projects here."
+        ]],
+        [/^> security/, [
+            "Kali, Burp Suite, threat modelling, OSINT and CVE analysis: the security kit.",
+            "See the CS50 project below for that CVE analysis in action."
+        ]],
+        [/^> ai/, [
+            "PyTorch, MLX, RAG and adversarial ML. TISD and gemma-m4-agent put them to work.",
+            "Adversarial ML means studying how models get fooled, and defending them."
+        ]],
+        [/^> web/, [
+            "React, Flask, Node, Docker and live streaming for the web side.",
+            "gemma-m4-agent uses React with live token streaming."
+        ]],
+        [/github/, [
+            "Bhushan's code lives on GitHub as beeth73. Go dig!",
+            "TISD, gemma-m4-agent, MendikotZero and more are all there."
+        ]],
+        [/linkedin/, [
+            "Connect with my amigo on LinkedIn.",
+            "LinkedIn is the place for Bhushan's professional updates."
+        ]],
+        [/^email/, [
+            "Email goes straight to Bhushan. Tell my amigo that Thomas says hi!",
+            "Got a question or an idea? Email is a good way to reach Bhushan."
+        ]],
+        [/latest post/, [
+            "The newest piece from Bhushan's blog. Fresh reading!",
+            "My amigo's latest writing, straight from the blog."
+        ]],
+        [/archive/, [
+            "Every post in one list: tech deep-dives, culture and history.",
+            "The whole back catalogue. So much to sniff through!"
+        ]],
+        [/home/, [
+            "The blog's front door: independent essays by Bhushan.",
+            "Bhushan writes about systems, culture and history over there."
+        ]],
+        [/rss/, [
+            "Add the RSS feed to your reader and new posts come to you.",
+            "No algorithm needed: subscribe to Bhushan's feed."
+        ]]
     ];
-    var NAV = ["Off we go!", "Follow me!", "Sniff sniff... this way!"];
 
-    function lineFor(item, key) {
-        if (item.matches("nav a")) return /resume/.test(key) ? ["Fetching the r\u00e9sum\u00e9!"] : NAV;
-        if (item.matches("#about p")) return ["That's my amigo Bhushan! He builds secure things.", "Good human. Very good human."];
-        for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(key)) return RULES[i][1];
+    // Header links: say what the visitor will find there
+    var NAV = [
+        [/resume\.html/, ["The accessible r\u00e9sum\u00e9: reads well with screen readers and zoom.", "Bhushan's r\u00e9sum\u00e9 as a web page, with a contents list."]],
+        [/resume/,     ["Fetching the résumé! Education, experience and projects in one PDF.", "One résumé, only slightly drooled on."]],
+        [/about/,      ["Meet Bhushan: Computer Engineering student, into security and machine learning.", "The short story of my amigo, right here."]],
+        [/experience/, ["Internships at NetFortress and ONGC, plus an Innovation Council role.", "Where Bhushan has worked so far. Follow me!"]],
+        [/skills/,     ["Languages, security, AI and web: Bhushan's toolbox.", "The tools my amigo uses, sorted into four piles."]],
+        [/publications/, ["Bhushan's research on adversarial attacks against AI models.", "A published paper! This way."]],
+        [/projects/,   ["Local AI, a card-playing agent, a remote Kali box and more!", "The good stuff: things Bhushan has built."]],
+        [/certs/,      ["Cloud badges and security certificates. Click one to enlarge it.", "Proof of study: AWS, Google Cloud, Harvard CS50 and more."]],
+        [/contact/,    ["GitHub, LinkedIn and email. Say hello!", "This is how to reach my amigo."]],
+        [/blog/,       ["Bhushan's blog: tech deep-dives, cultural critiques and history.", "My amigo writes too! Off to the blog."]]
+    ];
+    var ABOUT = [
+        "Bhushan studies Computer Engineering at Fr. Conceição Rodrigues College.",
+        "My amigo focuses on offensive security and machine learning.",
+        "Bhushan keeps learning on CS50 and pwn.college, outside class too.",
+        "The goal: digital experiences that are robust and secure."
+    ];
+    var WRITING = [
+        "The blog has essays, system deep-dives, cultural critiques and history.",
+        "Not only code: Bhushan writes too."
+    ];
+    var HELLO = [
+        "Hello! I'm Thomas. I'll tell you about my amigo Bhushan and the work here. Click around!",
+        "Woof, welcome! This is Bhushan's portfolio. Click a project or certificate and I'll explain it.",
+        "I'm Thomas, your guide! Bhushan works on security and AI. Click anything to hear more."
+    ];
+    var BACK = ["I'm back! Click any project and I'll explain it.", "Guide husky reporting! Ask me about a certificate by clicking it."];
+    var FOLLOW_ON = ["I'll tag along while you explore Bhushan's work.", "Right behind you. Well, nearby."];
+    var FOLLOW_OFF = ["Free to roam! Click things and I'll still explain.", "Off to explore. Call on me by clicking a project."];
+    var DARK = ["Dark mode, like a good terminal.", "Night shift. Security never sleeps."];
+    var LIGHT = ["Light mode. Easier to read those certificates?", "Bright! All of Bhushan's work in daylight."];
+
+    // Unprompted lines, matched to the section the visitor is reading
+    var TOUR = {
+        about:          ABOUT,
+        experience:     ["Click an internship certificate to see it full size.", "These roles span security research, intrusion detection and patents."],
+        skills:         ["Click a skill group and I'll tell you where it gets used.", "Security and AI are the two big themes here."],
+        projects:       ["Click a project and I'll sum it up for you.", "Several of these run entirely on Apple Silicon.", "Most projects link to code, so you can check the work."],
+        publications:   ["Click the paper for a one-line summary, or read it by its DOI."],
+        certifications: ["Click a certificate to read what it covered.", "The cloud badges are verified on Credly."],
+        blog:           WRITING,
+        contact:        ["Like what you saw? Email or LinkedIn will reach Bhushan.", "Thanks for visiting! My amigo would love to hear from you."]
+    };
+
+    function currentSection() {
+        var box = document.querySelector(".terminal-body"), found = "about";
+        if (!box) return found;
+        var line = Math.max(box.getBoundingClientRect().top, 0) + Math.min(box.clientHeight, innerHeight) / 2;
+        box.querySelectorAll("section[id]").forEach(function (s) {
+            if (s.getBoundingClientRect().top <= line) found = s.id;
+        });
+        if (box.scrollTop > 0 && box.scrollTop + box.clientHeight >= box.scrollHeight - 2) found = "contact";
+        return found;
+    }
+
+    function find(rules, key) {
+        for (var i = 0; i < rules.length; i++) if (rules[i][0].test(key)) return rules[i][1];
         return null;
     }
 
-    var ITEMS = ".project-item,.certificate-card,.credly-badge-card,.skill-category,.social-links a,nav a,#about p";
+    function lineFor(item, key) {
+        if (item.matches("nav a")) return find(NAV, key);
+        if (item.matches("#about p")) return ABOUT;
+        if (item.matches("#blog .section-note")) return WRITING;
+        return find(RULES, key);
+    }
+
+    // Unprompted lines are rare: only after a long quiet spell, once per section,
+    // at most three per page load, and never for reduced-motion visitors.
+    var volunteered = {}, volunteers = 0;
+
+    function scheduleIdle() {
+        clearTimeout(idleTimer);
+        if (reduced || volunteers >= 3) return;
+        idleTimer = setTimeout(function () {
+            var id = currentSection();
+            if (bubble.hidden && !volunteered[id] && !document.hidden && !document.querySelector("#modal.visible")) {
+                var line = pick(TOUR[id] || ABOUT);
+                if (line) { volunteered[id] = true; volunteers++; say(line); }
+            }
+            scheduleIdle();
+        }, 75000);
+    }
+    // any sign of activity restarts the quiet-spell clock
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (type) {
+        addEventListener(type, function () { if (!el.hidden) scheduleIdle(); }, { passive: true });
+    });
+
+    var ITEMS = ".project-item,.certificate-card,.credly-badge-card,.skill-category,.social-links a,nav a,#about p,#blog .section-note";
     document.addEventListener("click", function (e) {
         var item = e.target.closest ? e.target.closest(ITEMS) : null;
         if (!item || el.hidden) return;
@@ -288,10 +489,13 @@
         if (lines) say(pick(lines));
     });
 
+    var themeToggle = document.getElementById("theme-toggle");
+    if (themeToggle) themeToggle.addEventListener("change", function () { say(pick(themeToggle.checked ? DARK : LIGHT)); });
+
     // The Credly iframe swallows clicks, so the badge reacts to hover instead
     document.querySelectorAll(".credly-badge-card").forEach(function (card) {
         card.addEventListener("mouseenter", function () {
-            if (bubble.hidden) say(pick(["An AWS badge? That took effort!", "Cloud architect in training. Nice!"]));
+            if (bubble.hidden) say(pick(find(RULES, card.dataset.badgeTitle.toLowerCase()) || ABOUT));
         });
     });
 
@@ -299,7 +503,7 @@
         var seen = null;
         try { seen = sessionStorage.getItem("thomasIntro"); sessionStorage.setItem("thomasIntro", "1"); } catch (e) { /* ignore */ }
         if (!seen) setTimeout(function () {
-            say("Hello! I'm Thomas, your guide to the portfolio of my amigo Bhushan Ladgaonkar. Click around and I'll comment!", 7000);
+            say(pick(HELLO), 8000);
         }, 2400);
     }
 

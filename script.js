@@ -380,7 +380,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Calculate columns and rows
         const width = rect.width - padding;
-        const height = rect.height - paddingY;
+        const height = Math.min(rect.height, window.innerHeight) - paddingY;
         const cols = Math.floor(width / charWidth);
         const rows = Math.floor(height / charHeight);
 
@@ -433,5 +433,189 @@ document.addEventListener("DOMContentLoaded", function () {
             obs.observe(card, { childList: true, subtree: true });
         }
     });
+
+
+    /* ── 12. CARDS FADE UP ONCE ──────────────────────────────────
+       Only cards still off screen are hidden, and only by script, so
+       nothing disappears without JavaScript or with reduced motion.
+       ─────────────────────────────────────────────────────────── */
+    if (!reducedMotionQuery.matches && window.IntersectionObserver) {
+        const cardObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const card = entry.target;
+                cardObserver.unobserve(card);
+                card.classList.replace("reveal-pending", "reveal-in");
+                // drop the class afterwards so hover movement works again
+                card.addEventListener("animationend", function done(e) {
+                    if (e.target !== card) return;
+                    card.classList.remove("reveal-in");
+                    card.removeEventListener("animationend", done);
+                });
+            });
+        });
+        document.querySelectorAll(".project-item, .certificate-card, .credly-badge-card").forEach(card => {
+            if (card.getBoundingClientRect().top < window.innerHeight) return;
+            card.classList.add("reveal-pending");
+            cardObserver.observe(card);
+        });
+    }
+
+    /* ── 13. PHONE MENU ──────────────────────────────────────────
+       On narrow screens the header links fold away behind a button.
+       ─────────────────────────────────────────────────────────── */
+    const navToggle = document.getElementById("nav-toggle");
+    const siteNav   = document.getElementById("site-nav");
+    if (navToggle && siteNav) {
+        const setNav = open => navToggle.setAttribute("aria-expanded", String(open));
+        const isOpen = () => navToggle.getAttribute("aria-expanded") === "true";
+        navToggle.hidden = false;
+        navToggle.addEventListener("click", () => setNav(!isOpen()));
+        siteNav.addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && isOpen() && navToggle.offsetParent) {
+                setNav(false);
+                navToggle.focus();
+            }
+        });
+    }
+
+    /* ── 14. THE RED BUTTON ──────────────────────────────────────
+       "Closing" the terminal swaps it for a certain music video.
+       The player is loaded quietly after the page is ready, so that a
+       press only has to unmute and play. It is skipped for visitors who
+       ask to save data (they get it on press instead).
+       The iframe must never be moved in the DOM: that would reload it.
+       ─────────────────────────────────────────────────────────── */
+    const redButton = document.getElementById("terminal-close");
+    if (redButton && terminalBody) {
+        const PLAYER = "https://www.youtube-nocookie.com";
+        let panel = null, video = null, sound = null, back = null;
+        let showing = false, loaded = false, primed = false;
+        let state = -1;                     // player state: 1 = playing, 3 = buffering
+        let fallback = 0, hello = 0, savedScroll = 0;
+
+        const post = data => video && video.contentWindow &&
+            video.contentWindow.postMessage(JSON.stringify(data), PLAYER);
+        const send = (func, ...args) => post({ event: "command", func, args });
+
+        function setDormant(dormant) {
+            panel.classList.toggle("dormant", dormant);
+            panel.inert = dormant;
+            if (dormant) panel.setAttribute("aria-hidden", "true");
+            else         panel.removeAttribute("aria-hidden");
+        }
+
+        function playLoud() {
+            send("seekTo", 0, true); send("unMute"); send("setVolume", 100); send("playVideo");
+            // Some browsers (phones especially) refuse to start with sound.
+            // Muted playback is always allowed, so start that way and offer sound.
+            clearTimeout(fallback);
+            fallback = setTimeout(() => {
+                if (!showing || state === 1 || state === 3) return;
+                send("mute"); send("playVideo");
+                sound.hidden = false;
+            }, 1500);
+        }
+
+        function build() {
+            if (panel) return;
+            panel = document.createElement("div");
+            panel.className = "prank";
+
+            video = document.createElement("iframe");
+            video.title = "Music video (YouTube)";
+            video.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+            video.referrerPolicy = "strict-origin-when-cross-origin";
+            video.src = PLAYER + "/embed/dQw4w9WgXcQ?playsinline=1&enablejsapi=1&rel=0";
+            video.addEventListener("load", () => {
+                loaded = true;
+                // keep introducing ourselves until the player answers
+                let tries = 0;
+                clearInterval(hello);
+                hello = setInterval(() => {
+                    post({ event: "listening" });
+                    if (++tries > 20) clearInterval(hello);
+                }, 250);
+                if (showing) playLoud();    // pressed before it had loaded
+            });
+
+            sound = document.createElement("button");
+            sound.type = "button";
+            sound.className = "prank-back prank-sound";
+            sound.textContent = "tap for sound";
+            sound.hidden = true;
+            sound.addEventListener("click", () => {
+                send("unMute"); send("setVolume", 100); send("playVideo");
+                sound.hidden = true;
+                back.focus();
+            });
+
+            back = document.createElement("button");
+            back.type = "button";
+            back.className = "prank-back";
+            back.textContent = "$ bring back the terminal";
+            back.addEventListener("click", () => { restoreTerminal(); redButton.focus(); });
+
+            panel.append(video, sound, back);
+            setDormant(true);
+            terminalBody.after(panel);
+        }
+
+        window.addEventListener("message", e => {
+            if (!video || e.origin !== PLAYER || e.source !== video.contentWindow) return;
+            clearInterval(hello);
+            let info;
+            try { info = JSON.parse(e.data).info; } catch (err) { return; }
+            if (info && typeof info.playerState === "number") state = info.playerState;
+            if (showing || primed) return;
+            // Warm up: play muted just long enough to buffer the opening, then park it
+            if (state === 1) {
+                primed = true;
+                send("pauseVideo"); send("seekTo", 0, true);
+            } else if (state === -1 || state === 5) {
+                send("mute"); send("playVideo");
+            }
+        });
+
+        function restoreTerminal() {
+            if (!showing) return;
+            showing = false;
+            clearTimeout(fallback);
+            send("pauseVideo"); send("mute"); send("seekTo", 0, true);
+            sound.hidden = true;
+            setDormant(true);
+            terminalBody.hidden = false;
+            terminalBody.scrollTo({ top: savedScroll, behavior: "instant" });
+            document.body.classList.remove("rickrolled");
+        }
+
+        redButton.addEventListener("click", () => {
+            if (showing) return;
+            build();
+            showing = true;
+            savedScroll = terminalBody.scrollTop;
+            terminalBody.hidden = true;
+            setDormant(false);
+            document.body.classList.add("rickrolled");
+            if (loaded) playLoud();
+            back.focus();
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && showing) { restoreTerminal(); redButton.focus(); }
+        });
+        // a header link means the visitor wants the content back
+        document.getElementById("site-nav").addEventListener("click", e => {
+            if (e.target.closest('a[href^="#"]')) restoreTerminal();
+        });
+
+        // reaching for the button is a last chance to start loading
+        ["pointerenter", "focus", "touchstart"].forEach(type =>
+            redButton.addEventListener(type, build, { passive: true }));
+
+        // Not tied to the "load" event: slow third-party scripts can delay it a long time
+        if (!(navigator.connection && navigator.connection.saveData)) setTimeout(build, 2000);
+    }
 
 }); // end DOMContentLoaded
