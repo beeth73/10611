@@ -65,31 +65,26 @@
     </div>
 
     <header class="unloaded">
-        <h1 class="header-name"><span aria-hidden="true">~/</span>Bhushan_Ladgaonkar</h1>
+        <h1 class="header-name"><a href="#about"><span aria-hidden="true">~/</span>Bhushan_Ladgaonkar</a></h1>
         <!-- Phones only; revealed by script.js so the links stay visible without JavaScript -->
         <button type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden><span aria-hidden="true">&#9776; </span>menu</button>
         <nav id="site-nav" aria-label="Primary navigation">
-        <a href="#about"><span aria-hidden="true">~/</span>about</a>
         <a href="#experience"><span aria-hidden="true">~/</span>experience</a>
-        <a href="#skills"><span aria-hidden="true">~/</span>skills</a>
-        <a href="#projects"><span aria-hidden="true">~/</span>projects</a>
         <a href="#publications"><span aria-hidden="true">~/</span>publications</a>
-        <a href="#certifications"><span aria-hidden="true">~/</span>certs</a>
-        <a href="#contact"><span aria-hidden="true">~/</span>contact</a>
+        <a href="#projects"><span aria-hidden="true">~/</span>projects</a>
 
         <!-- Handcrafted Blog -->
         <a href="https://blog.bhushanladgaonkar.me/" target="_blank" rel="noopener noreferrer">
             <span aria-hidden="true">~/</span>blog<span class="sr-only"> (opens in new tab)</span>
         </a>
 
-        <!-- Accessible HTML resume -->
-        <a href="resume.html" style="color: var(--accent-color); font-weight: bold;">
-            <span aria-hidden="true">~/</span>resume.html
-        </a>
-    
-        <a href="Bhushan_Ladgaonkar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-link">
-            <span aria-hidden="true">~/</span>resume.pdf<span class="sr-only"> (PDF, opens in new tab)</span>
-        </a>
+        <a href="#contact"><span aria-hidden="true">~/</span>contact</a>
+
+        <!-- Web resume, with a direct PDF download beside it -->
+        <span class="resume-pair">
+            <a href="resume.html" class="resume-web"><span aria-hidden="true">~/</span>resume</a>
+            <a href="Bhushan_Ladgaonkar_Resume.pdf" class="resume-link" download><span aria-hidden="true">pdf &darr;</span><span class="sr-only">Download resume PDF</span></a>
+        </span>
     </nav>
         <div class="theme-switcher">
             <label class="switch">
@@ -115,11 +110,10 @@
                 <!-- ==================== ABOUT ==================== -->
                 <section id="about">
                     <h2><span aria-hidden="true">~/</span>about</h2>
-                    <p>Hi, I'm <strong>Bhushan Ladgaonkar</strong>. I am a Computer Engineering
-                    student at Fr. Conceição Rodrigues College focused on offensive security
-                    operations and machine learning. I independently pursue advanced knowledge
-                    from sources like CS50 and pwn.college to deepen my expertise, with the
-                    goal of creating robust, secure digital experiences.</p>
+                    <p>Hi, I'm <strong>Bhushan Ladgaonkar</strong>, a Computer Engineering
+                    student at Fr. Conceição Rodrigues College. I work on security and machine
+                    learning. I've published research on defending image models against
+                    adversarial attacks, and I like running things on my own hardware.</p>
                 </section>
 
                 <!-- ==================== EXPERIENCE ==================== -->
@@ -173,6 +167,7 @@
                                 <li>XGBoost</li>
                                 <li>SMOTE</li>
                             </ul>
+                            <a href="https://github.com/beeth73/Summer_Internship_NIDS" class="project-link" target="_blank" rel="noopener noreferrer">View NIDS on GitHub<span class="sr-only"> (opens in new tab)</span></a>
                         </div>
                     </div>
 
@@ -191,6 +186,165 @@
                             </ul>
                         </div>
                     </div>
+                </section>
+
+                <!-- ==================== PUBLICATIONS ==================== -->
+                <section id="publications">
+                    <h2><span aria-hidden="true">~/</span>publications</h2>
+
+                    <div class="project-item">
+                        <div class="project-item-content">
+                            <h3>Benchmarking Resilience: Asymmetric Latent Purification Inspired by Generative Diffusion Bottlenecks</h3>
+                            <p class="role-date">
+                                Bhushan Anand Ladgaonkar (first &amp; corresponding author), Dr. Roshni Padate &middot;
+                                International Journal of Research and Innovation in Applied Science, 11(4), 2454&ndash;2464 &middot;
+                                May 2026
+                            </p>
+                            <p>Introduces the Asymmetric Latent Purifier (ALP), a structural defence that adds
+                            noise inside a 64-channel latent bottleneck to disrupt iterative adversarial attacks.
+                            On CIFAR-10 under a 7-step PGD attack, a 20-sample ensemble raises accuracy from 0.00%
+                            to 32.06% at 25.68 dB reconstruction quality, with 1.25 ms single-sample inference
+                            on Apple M4.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Adversarial AI</li>
+                                <li>Computer Vision</li>
+                                <li>PyTorch</li>
+                                <li>CIFAR-10</li>
+                                <li>PGD Attacks</li>
+                            </ul>
+                            <a href="https://doi.org/10.51584/IJRIAS.2026.110400185" class="project-link" target="_blank" rel="noopener noreferrer">Read Paper<span class="sr-only"> — Asymmetric Latent Purification (opens in new tab)</span></a>
+                            <a href="https://scholar.google.co.in/citations?user=YQ7j50kAAAAJ&amp;hl=en&amp;oi=ao" class="project-link" target="_blank" rel="noopener noreferrer">Google Scholar<span class="sr-only"> (opens in new tab)</span></a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== PROJECTS ==================== -->
+                <section id="projects">
+                    <h2><span aria-hidden="true">~/</span>projects</h2>
+
+                    <!-- TISD-Edu-AI -->
+                    <div class="project-item">
+                        <!-- Uncomment when screenshot is ready (keep the button wrapper so it stays keyboard accessible):
+                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
+                            <img src="images/tisd_preview.png" alt="TISD-Edu-AI RAG pipeline diagram" class="project-item-image" width="200" height="140" loading="lazy">
+                            <span class="sr-only">(enlarge image)</span>
+                        </button>
+                        -->
+                        <div class="project-item-content">
+                            <h3>TISD-Edu-AI: Local-First RAG Tutor</h3>
+                            <p>Cloud tutors can make things up and send a student's questions
+                            elsewhere, so this one for Grades 1–10 runs entirely on an Apple M4 and
+                            answers from textbooks. 4,656 pages of NCERT and encyclopedia content are
+                            split into 6,422 chunks, each stored as a 384-number embedding. Phi-3
+                            (3.8B) generates 41.42 tokens/sec at 1.72s latency in 9.99GB of memory.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Python</li>
+                                <li>MLX</li>
+                                <li>ChromaDB</li>
+                                <li>FastAPI</li>
+                                <li>RAG</li>
+                                <li>Apple Silicon</li>
+                            </ul>
+                            <a href="https://github.com/beeth73/TISD-Edu-AI" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub<span class="sr-only"> — TISD-Edu-AI (opens in new tab)</span></a>
+                        </div>
+                    </div>
+
+                    <!-- Headless Kali Workstation -->
+                    <div class="project-item">
+                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
+                        <img src="images/headless_kali_architecture.webp" alt="Zero-Trust Remote Workstation Architecture Diagram" class="project-item-image" width="200" height="140" loading="lazy">
+                        <span class="sr-only">(enlarge image)</span>
+                        </button>
+                            <div class="project-item-content">
+                            <h3>Headless Kali Workstation</h3>
+                            <p>I was tired of carrying two laptops, so my Kali machine now stays at home and I use it from my Mac. The two connect over a <strong>WireGuard mesh</strong> (Tailscale), the desktop (XRDP/XFCE) travels through an SSH tunnel, and no ports are open to the internet. Sleep is disabled so it runs with the lid closed. Measured latency: 9 ms.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Computer Networks</li>
+                                <li>WireGuard</li>
+                                <li>Linux Kernel / ACPI</li>
+                                <li>OpenSSH Tunneling</li>
+                                <li>XRDP &amp; X11</li>
+                                <li>Bash Automation</li>
+                             </ul>
+                            <a href="https://github.com/beeth73/headless-kali-mac" class="project-link" target="_blank" rel="noopener noreferrer">View Code &amp; Architecture<span class="sr-only"> — Headless Kali Architecture (opens in new tab)</span></a>
+                            </div>
+                    </div>
+
+                    <!-- gemma-m4-agent -->
+                    <div class="project-item">
+                        <!-- Uncomment when screenshot is ready (keep the button wrapper so it stays keyboard accessible):
+                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
+                            <img src="images/gemma_agent_preview.png" alt="gemma-m4-agent AMOLED interface" class="project-item-image" width="200" height="140" loading="lazy">
+                            <span class="sr-only">(enlarge image)</span>
+                        </button>
+                        -->
+                        <div class="project-item-content">
+                            <h3>gemma-m4-agent: Local AI Agent</h3>
+                            <p>A local AI agent made to fit a 16GB Apple M4: the model runs in
+                            unified memory, while long-term vector memory and session state live on an
+                            external drive. Runs Gemma 4 8B (8-bit) via MLX with token streaming and
+                            web search. To stop the model writing past its turn, it checks stop token
+                            IDs and also watches the text for control sequences.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Python</li>
+                                <li>MLX</li>
+                                <li>Gemma 4 8B</li>
+                                <li>React</li>
+                                <li>FastAPI</li>
+                                <li>SSE Streaming</li>
+                            </ul>
+                            <a href="https://github.com/beeth73/gemma-m4-agent" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub<span class="sr-only"> — gemma-m4-agent (opens in new tab)</span></a>
+                        </div>
+                    </div>
+
+                    <!-- MendikotZero -->
+                    <div class="project-item">
+                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
+                            <img src="images/mendikot_paper_preview.webp" alt="MendikotZero Architecture Diagram" class="project-item-image" width="200" height="140" loading="lazy">
+                            <span class="sr-only">(enlarge image)</span>
+                        </button>
+                        <div class="project-item-content">
+                            <h3>MendikotZero: AlphaZero RL Agent</h3>
+                            <p>Engineered an autonomous AI agent for the Indian card game
+                            'Mendikot' using Deep Reinforcement Learning. Implemented the
+                            <strong>AlphaZero architecture</strong> from scratch, utilizing
+                            Monte Carlo Tree Search (MCTS) guided by a Dual-Head Neural Network.
+                            The agent was trained via self-play without human data, evolving
+                            from random moves to advanced strategic planning.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Python</li>
+                                <li>PyTorch</li>
+                                <li>Reinforcement Learning</li>
+                                <li>MCTS</li>
+                            </ul>
+                            <a href="https://github.com/beeth73/Mendikot_ai_project" class="project-link" target="_blank" rel="noopener noreferrer">View Code &amp; Paper<span class="sr-only"> — MendikotZero (opens in new tab)</span></a>
+                        </div>
+                    </div>
+
+                    <!-- CS50 Cybersecurity -->
+                    <div class="project-item">
+                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
+                            <img src="images/CS50cy_final.webp" alt="CS50 Cybersecurity Final Project — CVE-2025-61882" class="project-item-image" width="200" height="140" loading="lazy">
+                            <span class="sr-only">(enlarge image)</span>
+                        </button>
+                        <div class="project-item-content">
+                            <h3>CS50 Cybersecurity: Anatomy of a Critical Failure</h3>
+                            <span class="project-subtitle">CVE-2025-61882 — Oracle Agile PLM (CVSS 9.8)</span>
+                            <p>My CS50 Cybersecurity final project: an analysis of a critical Path Traversal
+                            vulnerability in Oracle Agile PLM. Deconstructed the input
+                            validation failure and proposed defense-in-depth remediation
+                            strategies including Path Canonicalization and Least Privilege
+                            architecture.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Vulnerability Research</li>
+                                <li>Supply Chain Security</li>
+                                <li>AppSec</li>
+                                <li>CVE Analysis</li>
+                            </ul>
+                            <a href="https://www.youtube.com/watch?v=6U-Qj91Took" class="project-link" target="_blank" rel="noopener noreferrer">Watch Analysis<span class="sr-only"> — CS50 Cybersecurity CVE-2025-61882 video (opens in new tab)</span></a>
+                        </div>
+                    </div>
+
                 </section>
 
                 <!-- ==================== SKILLS ==================== -->
@@ -238,190 +392,6 @@
                                 <li>Node.js / Express</li>
                                 <li>WebSockets / SSE</li>
                             </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== PROJECTS ==================== -->
-                <section id="projects">
-                    <h2><span aria-hidden="true">~/</span>projects</h2>
-
-                    <!-- TISD-Edu-AI -->
-                    <div class="project-item">
-                        <!-- Uncomment when screenshot is ready (keep the button wrapper so it stays keyboard accessible):
-                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
-                            <img src="images/tisd_preview.png" alt="TISD-Edu-AI RAG pipeline diagram" class="project-item-image" width="200" height="140" loading="lazy">
-                            <span class="sr-only">(enlarge image)</span>
-                        </button>
-                        -->
-                        <div class="project-item-content">
-                            <h3>TISD-Edu-AI: Local-First RAG Tutor</h3>
-                            <p>Privacy-first, on-device AI tutor for Grade 1–10 students built
-                            for Apple Silicon M4. Ingested 4,656 pages of NCERT and encyclopedia
-                            content into 6,422 semantic chunks across a 2.4M-point vector space
-                            (6422 &times; 384 dimensions). The Phi-3 (3.8B) inference pipeline
-                            achieves 41.42 tokens/sec at 1.72s latency with a 9.99GB memory
-                            footprint — zero data leaves the device.</p>
-                            <ul class="project-tags" role="list">
-                                <li>Python</li>
-                                <li>MLX</li>
-                                <li>ChromaDB</li>
-                                <li>FastAPI</li>
-                                <li>RAG</li>
-                                <li>Apple Silicon</li>
-                            </ul>
-                            <a href="https://github.com/beeth73/TISD-Edu-AI" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub<span class="sr-only"> — TISD-Edu-AI (opens in new tab)</span></a>
-                        </div>
-                    </div>
-
-                    <!-- Headless Kali Workstation -->
-                    <div class="project-item">
-                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
-                        <img src="images/headless_kali_architecture.webp" alt="Zero-Trust Remote Workstation Architecture Diagram" class="project-item-image" width="200" height="140" loading="lazy">
-                        <span class="sr-only">(enlarge image)</span>
-                        </button>
-                            <div class="project-item-content">
-                            <h3>Headless Remote Workstation: Zero-Trust P2P Overlay</h3>
-                            <p>Architected a zero-trust, zero-exposition remote infrastructure to operate an encrypted, headless Kali Linux laptop 24/7 across dynamic multi-NAT networks from macOS. Implemented a decentralized <strong>WireGuard peer-to-peer overlay mesh</strong> with STUN-based UDP hole punching, coupled with OpenSSH loopback transport multiplexing and headless <strong>X11 display virtualization</strong> (XRDP/XFCE). Hardened Linux ACPI power subsystems to suppress S3 sleep states, achieving seamless cross-gateway mobility with a verified 9 ms latency.</p>
-                            <ul class="project-tags" role="list">
-                                <li>Computer Networks</li>
-                                <li>WireGuard</li>
-                                <li>Linux Kernel / ACPI</li>
-                                <li>OpenSSH Tunneling</li>
-                                <li>XRDP &amp; X11</li>
-                                <li>Bash Automation</li>
-                             </ul>
-                            <a href="https://github.com/beeth73/headless-kali-mac" class="project-link" target="_blank" rel="noopener noreferrer">View Code &amp; Architecture<span class="sr-only"> — Headless Kali Architecture (opens in new tab)</span></a>
-                            </div>
-                    </div>
-
-                    <!-- gemma-m4-agent -->
-                    <div class="project-item">
-                        <!-- Uncomment when screenshot is ready (keep the button wrapper so it stays keyboard accessible):
-                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
-                            <img src="images/gemma_agent_preview.png" alt="gemma-m4-agent AMOLED interface" class="project-item-image" width="200" height="140" loading="lazy">
-                            <span class="sr-only">(enlarge image)</span>
-                        </button>
-                        -->
-                        <div class="project-item-content">
-                            <h3>gemma-m4-agent: Production Local AI Agent</h3>
-                            <p>Production-grade local AI agent implementing Hybrid-Memory
-                            Orchestration (HMO) on Apple M4 — 16GB Unified RAM for inference,
-                            external APFS drive for long-term vector memory and session state.
-                            Runs Gemma 4 8B (8-bit quantized) via MLX with real-time SSE token
-                            streaming and DuckDuckGo-grounded web search. Solved LLM hallucinated
-                            turn-leakage via dual-gate stop logic: silicon-level token ID
-                            injection + software-level rolling string-match guard.</p>
-                            <ul class="project-tags" role="list">
-                                <li>Python</li>
-                                <li>MLX</li>
-                                <li>Gemma 4 8B</li>
-                                <li>React</li>
-                                <li>FastAPI</li>
-                                <li>SSE Streaming</li>
-                            </ul>
-                            <a href="https://github.com/beeth73/gemma-m4-agent" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub<span class="sr-only"> — gemma-m4-agent (opens in new tab)</span></a>
-                        </div>
-                    </div>
-
-                    <!-- MendikotZero -->
-                    <div class="project-item">
-                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
-                            <img src="images/mendikot_paper_preview.webp" alt="MendikotZero Architecture Diagram" class="project-item-image" width="200" height="140" loading="lazy">
-                            <span class="sr-only">(enlarge image)</span>
-                        </button>
-                        <div class="project-item-content">
-                            <h3>MendikotZero: AlphaZero RL Agent</h3>
-                            <p>Engineered an autonomous AI agent for the Indian card game
-                            'Mendikot' using Deep Reinforcement Learning. Implemented the
-                            <strong>AlphaZero architecture</strong> from scratch, utilizing
-                            Monte Carlo Tree Search (MCTS) guided by a Dual-Head Neural Network.
-                            The agent was trained via self-play without human data, evolving
-                            from random moves to advanced strategic planning.</p>
-                            <ul class="project-tags" role="list">
-                                <li>Python</li>
-                                <li>PyTorch</li>
-                                <li>Reinforcement Learning</li>
-                                <li>MCTS</li>
-                            </ul>
-                            <a href="https://github.com/beeth73/Mendikot_ai_project" class="project-link" target="_blank" rel="noopener noreferrer">View Code &amp; Paper<span class="sr-only"> — MendikotZero (opens in new tab)</span></a>
-                        </div>
-                    </div>
-
-                    <!-- CS50 Cybersecurity -->
-                    <div class="project-item">
-                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
-                            <img src="images/CS50cy_final.webp" alt="CS50 Cybersecurity Final Project — CVE-2025-61882" class="project-item-image" width="200" height="140" loading="lazy">
-                            <span class="sr-only">(enlarge image)</span>
-                        </button>
-                        <div class="project-item-content">
-                            <h3>CS50 Cybersecurity: Anatomy of a Critical Failure</h3>
-                            <span class="project-subtitle">CVE-2025-61882 — Oracle Agile PLM (CVSS 9.8)</span>
-                            <p>Technical forensic analysis of a critical Path Traversal
-                            vulnerability in Oracle Agile PLM. Deconstructed the input
-                            validation failure and proposed defense-in-depth remediation
-                            strategies including Path Canonicalization and Least Privilege
-                            architecture.</p>
-                            <ul class="project-tags" role="list">
-                                <li>Vulnerability Research</li>
-                                <li>Supply Chain Security</li>
-                                <li>AppSec</li>
-                                <li>CVE Analysis</li>
-                            </ul>
-                            <a href="https://www.youtube.com/watch?v=6U-Qj91Took" class="project-link" target="_blank" rel="noopener noreferrer">Watch Analysis<span class="sr-only"> — CS50 Cybersecurity CVE-2025-61882 video (opens in new tab)</span></a>
-                        </div>
-                    </div>
-
-                    <!-- NIDS -->
-                    <div class="project-item">
-                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
-                            <img src="images/NIDS.webp" alt="Network Intrusion Detection System Metrics" class="project-item-image" width="200" height="140" loading="lazy">
-                            <span class="sr-only">(enlarge image)</span>
-                        </button>
-                        <div class="project-item-content">
-                            <h3>Network Intrusion Detection System (NIDS)</h3>
-                            <p>Developed a high-performance NIDS using machine learning to
-                            detect novel and zero-day attacks. Executed a full data science
-                            workflow on the UNSW-NB15 dataset (2M+ records). The final Random
-                            Forest model (with SMOTE) achieved an excellent balance between
-                            high detection rates and low false positives.</p>
-                            <ul class="project-tags" role="list">
-                                <li>Python</li>
-                                <li>Scikit-learn</li>
-                                <li>XGBoost</li>
-                                <li>SMOTE</li>
-                            </ul>
-                            <a href="https://github.com/beeth73/Summer_Internship_NIDS" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub<span class="sr-only"> — NIDS (opens in new tab)</span></a>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ==================== PUBLICATIONS ==================== -->
-                <section id="publications">
-                    <h2><span aria-hidden="true">~/</span>publications</h2>
-
-                    <div class="project-item">
-                        <div class="project-item-content">
-                            <h3>Benchmarking Resilience: Asymmetric Latent Purification Inspired by Generative Diffusion Bottlenecks</h3>
-                            <p class="role-date">
-                                Bhushan Anand Ladgaonkar (first &amp; corresponding author), Dr. Roshni Padate &middot;
-                                International Journal of Research and Innovation in Applied Science, 11(4), 2454&ndash;2464 &middot;
-                                May 2026
-                            </p>
-                            <p>Introduces the Asymmetric Latent Purifier (ALP), a structural defence that adds
-                            noise inside a 64-channel latent bottleneck to disrupt iterative adversarial attacks.
-                            On CIFAR-10 under a 7-step PGD attack, a 20-sample ensemble raises accuracy from 0.00%
-                            to 32.06% at 25.68 dB reconstruction quality, with 1.25 ms single-sample inference
-                            on Apple M4.</p>
-                            <ul class="project-tags" role="list">
-                                <li>Adversarial AI</li>
-                                <li>Computer Vision</li>
-                                <li>PyTorch</li>
-                                <li>CIFAR-10</li>
-                                <li>PGD Attacks</li>
-                            </ul>
-                            <a href="https://doi.org/10.51584/IJRIAS.2026.110400185" class="project-link" target="_blank" rel="noopener noreferrer">Read Paper<span class="sr-only"> — Asymmetric Latent Purification (opens in new tab)</span></a>
-                            <a href="https://scholar.google.co.in/citations?user=YQ7j50kAAAAJ&amp;hl=en&amp;oi=ao" class="project-link" target="_blank" rel="noopener noreferrer">Google Scholar<span class="sr-only"> (opens in new tab)</span></a>
                         </div>
                     </div>
                 </section>

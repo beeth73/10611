@@ -927,6 +927,11 @@ button.terminal-button {
 /* Narrow screens have no room for "follow", which needs a mouse anyway */
 @media (max-width: 480px) { #thomas-follow { display: none; } }
 
+/* ── 22. HEADER NAME AND RESUME PAIR ─────────────────────────── */
+.header-name a { color: inherit; text-decoration: none; }
+.resume-pair { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+#site-nav .resume-web { color: var(--accent-color); font-weight: bold; }
+
 /* ── 17. FORCED COLORS (Windows High Contrast) ───────────────── */
 @media (forced-colors: active) {
     .slider { border: 1px solid ButtonText; }
