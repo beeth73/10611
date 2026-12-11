@@ -284,6 +284,9 @@
         [/oil and natural gas|ongc/, [
             "At ONGC, Bhushan built a machine-learning system that spots network intrusions.",
             "ONGC internship: 2M+ network records, RandomForest and XGBoost. Big dog stuff!",
+            "This NIDS looks for new and zero-day attacks using machine learning.",
+            "Random Forest with SMOTE balanced catching attacks against false alarms.",
+            "Built on the UNSW-NB15 dataset. Sniffing out intruders, my kind of work!",
             "Old signature rules miss new attacks. Bhushan's ONGC work went after those."
         ]],
         [/innovation council|iic/, [
@@ -315,11 +318,6 @@
             "Bhushan's CS50 final project dissects CVE-2025-61882, scored 9.8 out of 10.",
             "It explains a path traversal flaw in Oracle Agile PLM, and how to defend it.",
             "There's a video walkthrough. Hit 'Watch Analysis'!"
-        ]],
-        [/network intrusion/, [
-            "This NIDS looks for new and zero-day attacks using machine learning.",
-            "Random Forest with SMOTE balanced catching attacks against false alarms.",
-            "Built on the UNSW-NB15 dataset. Sniffing out intruders, my kind of work!"
         ]],
         [/harvard|cs50/, [
             "Harvard's CS50 Cybersecurity: systems, web security and cryptography.",
@@ -391,8 +389,8 @@
 
     // Header links: say what the visitor will find there
     var NAV = [
-        [/resume\.html/, ["The accessible r\u00e9sum\u00e9: reads well with screen readers and zoom.", "Bhushan's r\u00e9sum\u00e9 as a web page, with a contents list."]],
-        [/resume/,     ["Fetching the résumé! Education, experience and projects in one PDF.", "One résumé, only slightly drooled on."]],
+        [/pdf/,        ["Fetching the r\u00e9sum\u00e9 PDF!", "One r\u00e9sum\u00e9, only slightly drooled on."]],
+        [/resume/,     ["The accessible r\u00e9sum\u00e9: reads well with screen readers and zoom.", "Bhushan's r\u00e9sum\u00e9 as a web page, with a contents list."]],
         [/about/,      ["Meet Bhushan: Computer Engineering student, into security and machine learning.", "The short story of my amigo, right here."]],
         [/experience/, ["Internships at NetFortress and ONGC, plus an Innovation Council role.", "Where Bhushan has worked so far. Follow me!"]],
         [/skills/,     ["Languages, security, AI and web: Bhushan's toolbox.", "The tools my amigo uses, sorted into four piles."]],

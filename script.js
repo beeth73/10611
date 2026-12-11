@@ -482,9 +482,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* ── 14. THE RED BUTTON ──────────────────────────────────────
        "Closing" the terminal swaps it for a certain music video.
-       The player is loaded quietly after the page is ready, so that a
-       press only has to unmute and play. It is skipped for visitors who
-       ask to save data (they get it on press instead).
+       Nothing is loaded from YouTube until a pointer, finger or keyboard
+       focus reaches the button, so other visitors never contact it.
        The iframe must never be moved in the DOM: that would reload it.
        ─────────────────────────────────────────────────────────── */
     const redButton = document.getElementById("terminal-close");
@@ -606,16 +605,14 @@ document.addEventListener("DOMContentLoaded", function () {
             if (e.key === "Escape" && showing) { restoreTerminal(); redButton.focus(); }
         });
         // a header link means the visitor wants the content back
-        document.getElementById("site-nav").addEventListener("click", e => {
+        document.querySelector("header").addEventListener("click", e => {
             if (e.target.closest('a[href^="#"]')) restoreTerminal();
         });
 
-        // reaching for the button is a last chance to start loading
+        // start loading when someone reaches for the button
         ["pointerenter", "focus", "touchstart"].forEach(type =>
             redButton.addEventListener(type, build, { passive: true }));
 
-        // Not tied to the "load" event: slow third-party scripts can delay it a long time
-        if (!(navigator.connection && navigator.connection.saveData)) setTimeout(build, 2000);
     }
 
 }); // end DOMContentLoaded
