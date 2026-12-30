@@ -1,0 +1,48 @@
+# Keeps "© <year> Bhushan Ladgaonkar" in the site's pages on the current year in India (IST, UTC+5:30).
+# Midnight IST on 1 January is 18:30 UTC on 31 December. GitHub can start scheduled runs late, never early,
+# so it also retries through that night and on 1 January; once the year is right, a run changes nothing.
+name: Footer year
+
+on:
+  schedule:
+    - cron: "30,45 18 31 12 *"   # 00:00 and 00:15 IST, 1 January
+    - cron: "*/20 19-23 31 12 *" # every 20 minutes until 05:30 IST
+    - cron: "0 */4 1 1 *"        # a few times on 1 January (UTC), as a last net
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: footer-year
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set the year in IST
+        id: year
+        run: |
+          year=$(TZ=Asia/Kolkata date +%Y)
+          echo "year=$year" >> "$GITHUB_OUTPUT"
+          git ls-files '*.html' | xargs perl -pi -e "s/© \d{4} Bhushan Ladgaonkar/© $year Bhushan Ladgaonkar/g"
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          git diff --stat
+
+      - name: Commit and push
+        if: steps.year.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Footer: © ${{ steps.year.outputs.year }}"
+          git push
+
+      - name: Rebuild the site
+        if: steps.year.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages will rebuild on its own"
