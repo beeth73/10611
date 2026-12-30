@@ -157,13 +157,14 @@
         <li><a href="#publication">3. Publication</a></li>
         <li><a href="#projects">4. Projects</a>
           <ol role="list">
-            <li><a href="#gemma">4.1 Gemma-M4-Agent</a></li>
-            <li><a href="#headless-kali">4.2 Headless Kali</a></li>
-            <li><a href="#tisd">4.3 TISD-Edu-AI</a></li>
+            <li><a href="#niveuler">4.1 niveuler</a></li>
+            <li><a href="#gemma">4.2 Gemma-M4-Agent</a></li>
+            <li><a href="#headless-kali">4.3 Headless Kali</a></li>
+            <li><a href="#tisd">4.4 TISD-Edu-AI</a></li>
           </ol>
         </li>
         <li><a href="#skills">5. Technical skills</a></li>
-        <li><a href="#certifications">6. Certifications</a></li>
+        <li><a href="#certifications">6. Certifications and training</a></li>
       </ol>
     </nav>
     <div class="downloads">
@@ -175,7 +176,7 @@
   <main id="main-content" tabindex="-1">
 
     <h1>Bhushan Ladgaonkar</h1>
-    <p class="tagline">Security Researcher, Machine Learning Engineer, Adversarial AI</p>
+    <p class="tagline">AI Security and Machine Learning Engineer, Adversarial AI</p>
     <ul class="contact" role="list" aria-label="Contact details">
       <li><a href="tel:+919152963095">+91 9152963095</a></li>
       <li><a href="mailto:bhushanladgaonkar@gmail.com">bhushanladgaonkar@gmail.com</a></li>
@@ -187,10 +188,10 @@
     <section class="abstract" id="abstract" aria-labelledby="abstract-heading">
       <h2 id="abstract-heading">Abstract</h2>
       <p>
-        Security Researcher and Machine Learning Engineer specializing in Adversarial AI and AI Security. Published first-author
-        researcher in adversarial robustness; proven experience engineering ML-based Network Intrusion Detection Systems for enterprise
-        infrastructure and building hardware-optimized local LLM inference systems on Apple Silicon. Seeking to leverage expertise in
-        adversarial robustness, simulation, and security architectures.
+        AI Security and Machine Learning Engineer specializing in adversarial robustness, ML-based threat detection, and local LLM
+        inference. First-author researcher in adversarial ML, former ONGC security intern, and maintainer of
+        <a href="https://pypi.org/project/niveuler/">niveuler</a>, an open-source Python library on PyPI with 790+ tests and CI on
+        three platforms. Experienced in model optimization, security architecture, and secure software development.
       </p>
     </section>
 
@@ -204,11 +205,13 @@
       <h2 id="experience-heading">2. Experience</h2>
 
       <section id="netfortress" aria-labelledby="netfortress-heading">
-        <h3 id="netfortress-heading">2.1 Cybersecurity Research Intern, NetFortress Technologies Private Limited</h3>
+        <h3 id="netfortress-heading">2.1 Cybersecurity Research Intern, NetFortress Technologies Private Limited (incubated at AIC-NIFIE, IIM Mumbai)</h3>
         <p class="meta">Remote. June 2026.</p>
         <ul>
-          <li>Assisted in product development and technical research for enterprise technology solutions, focusing heavily on cybersecurity and AI infrastructure.</li>
-          <li>Supported AI-related and cybersecurity initiatives through active participation in testing, execution activities, and the preparation of comprehensive technical documentation and reports.</li>
+          <li>Built a biometric liveness gate that reads real-time micro-colour changes from vitals scanning, blocking screen-replay and static-photo spoofing of face verification.</li>
+          <li>Reduced demographic bias in the face-verification models, and refactored a gesture-controlled virtual keypad for reliable hand-skeleton tracking.</li>
+          <li>Hardened the API gateway: thread-safe shared-state locks and asynchronous thread-pool offloading keep CPU-bound neural-network inference from blocking requests, and credential-aware cross-origin resource sharing (CORS) policies protect the endpoints.</li>
+          <li>Wrote non-root multi-stage Docker builds, POSIX-compliant automation scripts and system architecture documentation.</li>
         </ul>
       </section>
 
@@ -241,8 +244,19 @@
     <section id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">4. Projects</h2>
 
+      <section id="niveuler" aria-labelledby="niveuler-heading">
+        <h3 id="niveuler-heading">4.1 niveuler: open-source film library</h3>
+        <p class="meta">Python, FFmpeg, Blender, OpenTimelineIO, MCP. December 2026 to present.</p>
+        <ul>
+          <li>Built and maintain an open-source (MPL-2.0) Python library on PyPI that turns photos, clips and music into a finished film: a pandas media table, timelines cut on the beat or phrase, and FFmpeg plans with one lossy encode, leaving the originals untouched; 5 releases.</li>
+          <li>Engineered broadcast-standard output: &minus;14 LUFS loudness under a true-peak limit, 5.1 and binaural mixes, an automated critic for black frames and loudness jumps, Blender 3D titles, and DaVinci Resolve round trips via OpenTimelineIO.</li>
+          <li>Built for AI agents: an MCP server whose tools refuse paths outside allowed folders; 790+ tests at 88% coverage, strict typing, a security review, and CI with dependency audits on Linux, macOS and Windows.</li>
+        </ul>
+        <p class="meta"><a href="https://pypi.org/project/niveuler/">niveuler on PyPI</a>. <a href="https://github.com/beeth73/niveuler">niveuler code on GitHub</a></p>
+      </section>
+
       <section id="gemma" aria-labelledby="gemma-heading">
-        <h3 id="gemma-heading">4.1 Gemma-M4-Agent: local LLM inference system</h3>
+        <h3 id="gemma-heading">4.2 Gemma-M4-Agent: local LLM inference system</h3>
         <p class="meta">Python, MLX, FastAPI, ChromaDB, React. April 2026.</p>
         <ul>
           <li>Built a full-stack local LLM agent around Google Gemma on Apple Silicon M4 via the MLX framework, with direct hardware-to-model ownership without wrappers such as Ollama or LM Studio; 8-bit quantized model footprint of 8.5 GB on Unified Memory.</li>
@@ -253,7 +267,7 @@
       </section>
 
       <section id="headless-kali" aria-labelledby="kali-heading">
-        <h3 id="kali-heading">4.2 Headless Kali: zero-trust remote workstation</h3>
+        <h3 id="kali-heading">4.3 Headless Kali: zero-trust remote workstation</h3>
         <p class="meta">Tailscale (WireGuard), OpenSSH, XRDP, XFCE, Linux ACPI, LUKS, shell scripts. October 2026.</p>
         <ul>
           <li>Architected a zero-trust remote workstation for an encrypted (LUKS) Kali Linux laptop, reachable from macOS through a WireGuard peer-to-peer overlay with STUN hole punching across carrier-grade NAT networks, achieving a direct 9 ms round-trip link with zero open WAN or LAN ports (verified with Nmap).</li>
@@ -266,7 +280,7 @@
       </section>
 
       <section id="tisd" aria-labelledby="tisd-heading">
-        <h3 id="tisd-heading">4.3 TISD-Edu-AI: local-first RAG tutor</h3>
+        <h3 id="tisd-heading">4.4 TISD-Edu-AI: local-first RAG tutor</h3>
         <p class="meta">Python, MLX, ChromaDB, FastAPI, LLMs. April 2026.</p>
         <ul>
           <li>Engineered a privacy-focused on-device retrieval-augmented generation (RAG) pipeline using Microsoft Phi-3 (3.8B) and ChromaDB, achieving 41.42 tokens per second at 1.72 s latency with a 9.99 GB footprint on Apple Silicon via MLX.</li>
@@ -282,16 +296,18 @@
         <dt>Languages</dt>
         <dd>Python, C, SQL, Java</dd>
         <dt>AI and machine learning</dt>
-        <dd>Machine Learning, Reinforcement Learning, RAG, LLMs, Monte Carlo Tree Search, PyTorch, MLX, ChromaDB, XGBoost</dd>
+        <dd>Machine Learning, Deep Learning, Computer Vision, Reinforcement Learning, RAG, LLMs, Monte Carlo Tree Search, PyTorch, scikit-learn, XGBoost, MLX, ChromaDB</dd>
         <dt>Security</dt>
-        <dd>Network Intrusion Detection (NIDS), Adversarial Robustness, OSINT, Reconnaissance, WireGuard, Linux (Kali, Ubuntu)</dd>
+        <dd>Network Intrusion Detection (NIDS), Adversarial Robustness, Biometric Liveness and Anti-Spoofing, API Security, OSINT, Reconnaissance, WireGuard, Linux (Kali, Ubuntu)</dd>
+        <dt>Media and open source</dt>
+        <dd>FFmpeg, NumPy, pandas, Blender, OpenTimelineIO, MCP servers, pytest, GitHub Actions (CI/CD), PyPI</dd>
         <dt>Cloud and developer tools</dt>
         <dd>AWS, Google Cloud, Git, FastAPI, React, Node.js, Docker, VS Code, Jupyter Notebooks</dd>
       </dl>
     </section>
 
     <section id="certifications" aria-labelledby="certifications-heading">
-      <h2 id="certifications-heading">6. Certifications</h2>
+      <h2 id="certifications-heading">6. Certifications and training</h2>
       <ul>
         <li><a href="images/CS50_Cybersecurity.webp">CS50 Cybersecurity certificate (image)</a>, Harvard University. Encryption, web security, network protocols and defensive programming.</li>
         <li><a href="https://www.credly.com/badges/00d20319-0147-4a2b-9c9a-a5a43bedab94">AWS Academy Cloud Architecting (Credly)</a>, Amazon Web Services. Designing scalable, resilient and secure cloud architectures.</li>
