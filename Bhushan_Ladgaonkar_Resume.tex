@@ -1,0 +1,219 @@
+%-------------------------
+% Resume in LaTeX
+% Build: tectonic Bhushan_Ladgaonkar_Resume.tex
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bhushan Ladgaonkar - Resume}, pdfauthor={Bhushan Ladgaonkar},
+  pdfsubject={Security Researcher and Machine Learning Engineer}, pdfkeywords={AI Security, Adversarial Robustness, Machine Learning, Python, Open Source}}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.7in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.4in}
+\addtolength{\topmargin}{-.85in}
+\addtolength{\textheight}{1.7in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section headings: small caps with a rule below
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\titlespacing*{\section}{0pt}{4pt}{6pt}
+
+%-------------------------
+% Commands
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-3pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\huge \scshape Bhushan Ladgaonkar} \\ \vspace{1pt}
+    \small +91 9152963095 $|$ \href{mailto:bhushanladgaonkar@gmail.com}{bhushanladgaonkar@gmail.com} $|$
+    \href{https://linkedin.com/in/bhushan-ladgaonkar}{linkedin.com/in/bhushan-ladgaonkar} $|$
+    \href{https://github.com/beeth73}{github.com/beeth73}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Professional Summary}
+\small{\textbf{AI Security} and \textbf{Machine Learning} Engineer specializing in adversarial robustness, ML-based threat
+detection, and local LLM inference. First-author researcher in adversarial ML, former ONGC security intern, and maintainer
+of \textbf{\href{https://pypi.org/project/niveuler/}{niveuler}}, an open-source Python library on PyPI with 790+ tests and CI on three platforms. Experienced in
+model optimization, security architecture, and secure software development.}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \item
+      \textbf{Fr. Conceicao Rodrigues College of Engineering} \hfill Mumbai, India \\
+      \textit{\small Bachelor of Technology (B.Tech) in Computer Engineering} \hfill \textit{\small Expected May 2028}
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {NetFortress Technologies Pvt. Ltd. (incubated at AIC-NIFIE, IIM Mumbai)}{Remote}
+      {Cybersecurity Research Intern}{June 2026}
+      \resumeItemListStart
+        \resumeItem{Built a \textbf{biometric liveness gate} that reads real-time micro-colour changes from \textbf{vitals
+          scanning}, blocking \textbf{screen-replay and static-photo spoofing} of face verification.}
+        \resumeItem{Reduced \textbf{demographic bias} in face-verification models; refactored a gesture-controlled
+          \textbf{virtual keypad}.}
+        \resumeItem{Hardened the \textbf{API gateway}: thread-safe locks and \textbf{async thread-pool offloading} keep
+          CPU-bound inference from blocking requests; credential-aware \textbf{CORS}; \textbf{non-root multi-stage Docker}.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Oil and Natural Gas Corporation (ONGC)}{Mumbai, India}
+      {Summer Intern -- Database and Security Group}{May 2025 -- June 2025}
+      \resumeItemListStart
+        \resumeItem{Developed a prototype \textbf{Network Intrusion Detection System (NIDS)} on the UNSW-NB15 dataset
+          (2M+ records) to identify zero-day threats, addressing limitations of traditional signature-based detection.}
+        \resumeItem{Implemented \textbf{Random Forest} and \textbf{XGBoost} classifiers with \textbf{SMOTE}-based class
+          imbalance handling and advanced feature engineering, reducing false positive rates while sustaining high
+          detection sensitivity.}
+        \resumeItem{Collaborated with the Database Group to document threat detection methodologies, translating raw
+          data findings into actionable security intelligence.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Publications}
+  \resumeSubHeadingListStart
+    \item
+      \textbf{Benchmarking Resilience: Asymmetric Latent Purification Inspired by Generative Diffusion Bottlenecks} \\
+      \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textit{\small First \& Corresponding Author $\cdot$ IJRIAS $\cdot$
+          \href{https://doi.org/10.51584/IJRIAS.2026.110400185}{doi.org/10.51584/IJRIAS.2026.110400185}} &
+        \textit{\small Published: May 2026} \\
+      \end{tabular*}\vspace{-7pt}
+      \resumeItemListStart
+        \resumeItem{Proposed the \textbf{Asymmetric Latent Purifier (ALP)}: a zero-shot structural defense leveraging a
+          64-channel bottleneck to shatter adversarial gradients prior to classification, eliminating the need for full
+          generative models.}
+        \resumeItem{Recovered CIFAR-10 accuracy to \textbf{32.06\%} under iterative \textbf{PGD-7} attacks
+          (\textbf{25.68 dB PSNR}) while optimizing Apple Silicon inference to \textbf{1.25 ms/sample}
+          (\textbf{100$\times$+} faster than iterative purifiers).}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Technical Projects}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{\href{https://pypi.org/project/niveuler/}{niveuler}: Open-Source Film Library} $|$
+            \emph{Python, FFmpeg, Blender, OpenTimelineIO, MCP}}{Dec 2026 -- Present}
+          \resumeItemListStart
+            \resumeItem{Built and maintain an open-source (\textbf{MPL-2.0}) Python library on \textbf{PyPI} that turns photos,
+              clips and music into a finished film: a pandas media table, timelines cut on the beat or phrase, and
+              \textbf{FFmpeg} plans with one lossy encode, originals untouched; \textbf{5 releases}.}
+            \resumeItem{Engineered broadcast-standard output: \textbf{$-$14 LUFS} loudness under a true-peak limit, 5.1
+              and binaural mixes, an automated critic for black frames and loudness jumps, \textbf{Blender} 3D titles,
+              and \textbf{DaVinci Resolve} round trips via OpenTimelineIO.}
+            \resumeItem{Built for \textbf{AI agents}: an \textbf{MCP server} whose tools refuse paths outside allowed
+              folders; \textbf{790+ tests} at \textbf{88\% coverage}, strict typing, a security review, and CI with
+              dependency audits on Linux, macOS and Windows.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Gemma-M4-Agent: Local LLM Inference System} $|$ \emph{Python, MLX, FastAPI, ChromaDB, React}}{Apr 2026}
+          \resumeItemListStart
+            \resumeItem{Built a full-stack local LLM agent around \textbf{Google Gemma} on Apple Silicon M4 via
+              \textbf{MLX framework} -- direct hardware-to-model ownership without wrappers such as Ollama or LM Studio;
+              8-bit quantized model footprint of \textbf{8.5 GB} on Unified Memory.}
+            \resumeItem{Engineered a \textbf{Hybrid Memory Architecture} decoupling SSD-resident model weights from
+              USB-persistent \textbf{ChromaDB} vector store (384-dim embeddings), enabling zero-copy GPU inference with
+              persistent long-term memory across reboots.}
+            \resumeItem{Implemented \textbf{dual-gate stop-token defense}: silicon-level halt via MLX kernel token IDs
+              and software-level control-sequence buffer matching, achieving \textbf{100\% stop-token accuracy} and
+              preventing hallucinated output beyond semantic boundaries.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Headless Kali: Zero-Trust Remote Workstation} $|$ \emph{WireGuard, OpenSSH, XRDP, Linux ACPI, LUKS}}{Oct 2026}
+          \resumeItemListStart
+            \resumeItem{Architected a zero-trust remote workstation for an encrypted (\textbf{LUKS}) Kali Linux laptop
+              using a \textbf{WireGuard P2P overlay} with STUN hole-punching and \textbf{OpenSSH loopback forwarding} of
+              XRDP across CGNAT networks, achieving a direct \textbf{9 ms RTT} link with \textbf{zero open WAN/LAN ports}
+              (verified via Nmap).}
+            \resumeItem{Hardened Linux ACPI power states (masked systemd sleep targets, forced Wi-Fi D0 state) to sustain
+              \textbf{200+ hours of continuous uptime} with the lid closed; replaced GNOME with a headless
+              \textbf{XRDP/XFCE} session, cutting idle RAM by $\sim$\textbf{65\%} (1.4 GB to 450 MB) and stream
+              bandwidth by $\sim$\textbf{70\%} (to $\sim$1.5 Mbps).}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages and OS:} Python, C, SQL, Java; Linux (Kali, Ubuntu) \\
+     \textbf{AI and ML:} Machine Learning, Deep Learning, Computer Vision, Reinforcement Learning, RAG, LLMs, PyTorch, scikit-learn,
+       XGBoost, MLX, ChromaDB, MCTS \\
+     \textbf{Security:} Network Intrusion Detection (NIDS), Adversarial Robustness, Liveness and Anti-Spoofing, API Security, OSINT, WireGuard \\
+     \textbf{Media and Open Source:} FFmpeg, NumPy, pandas, Blender, OpenTimelineIO, MCP servers, pytest, GitHub Actions (CI/CD), PyPI \\
+     \textbf{Cloud and Developer Tools:} AWS, Google Cloud, Git, FastAPI, React, Node.js, Docker, VS Code, Jupyter Notebooks
+    }}
+ \end{itemize}
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications \& Training}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     CS50 Cybersecurity (Harvard) $|$ AWS Academy Cloud Architecting (AWS) $|$ Google Cloud Engineering Certificate
+       (Google Cloud)
+    }}
+ \end{itemize}
+
+\end{document}
