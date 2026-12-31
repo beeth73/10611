@@ -222,6 +222,42 @@
                 <section id="projects">
                     <h2><span aria-hidden="true">~/</span>projects</h2>
 
+                    <!-- niveuler -->
+                    <div class="project-item">
+                        <button type="button" class="project-image-btn" aria-haspopup="dialog">
+                            <img src="images/niveuler_logo.webp" alt="The niveuler logo in black and white: the word niveuler in the frame of a strip of film, drawn with niveuler and Blender" class="project-item-image" width="200" height="140" loading="lazy">
+                            <span class="sr-only">(enlarge image)</span>
+                        </button>
+                        <div class="project-item-content">
+                            <h3>niveuler: Open-Source Python Film Library</h3>
+                            <p>Editing software keeps a film locked inside a project file, so I built a
+                            Python library where the film is code: a pandas table of your media, a timeline
+                            cut on the beat, and one FFmpeg encode at the end, with the originals never
+                            touched. It mixes to <strong>&minus;14 LUFS</strong> in stereo, 5.1, 7.1 or
+                            binaural, reviews its own cut for black frames and loudness jumps, round-trips
+                            to DaVinci Resolve, draws scenes in <strong>Blender</strong>, and gives AI agents
+                            an <strong>MCP server</strong> that refuses paths outside its folders. Six releases
+                            on PyPI under MPL-2.0, <strong>1,300+ tests</strong>, CI on Linux, macOS and
+                            Windows. Each release ships with a film made only with it; the latest is a
+                            30-second Sherlock Holmes, every picture drawn in Python.</p>
+                            <ul class="project-tags" role="list">
+                                <li>Python</li>
+                                <li>FFmpeg</li>
+                                <li>Blender</li>
+                                <li>OpenTimelineIO</li>
+                                <li>MCP</li>
+                                <li>GitHub Actions</li>
+                            </ul>
+                            <a href="https://github.com/beeth73/niveuler" class="project-link" target="_blank" rel="noopener noreferrer">View on GitHub<span class="sr-only"> — niveuler (opens in new tab)</span></a>
+                            <a href="https://pypi.org/project/niveuler/" class="project-link" target="_blank" rel="noopener noreferrer">PyPI<span class="sr-only"> — niveuler (opens in new tab)</span></a>
+                            <a href="https://niveuler.bhushanladgaonkar.me" class="project-link" target="_blank" rel="noopener noreferrer">Docs<span class="sr-only"> — niveuler documentation (opens in new tab)</span></a>
+                            <a href="https://www.youtube.com/watch?v=9iA6ya8zYHs" class="project-link" target="_blank" rel="noopener noreferrer">Watch the Holmes film<span class="sr-only"> — on YouTube (opens in new tab)</span></a>
+                            <div class="film-embed" data-video="9iA6ya8zYHs" data-title="My Friend, Sherlock Holmes (YouTube)">
+                                <button type="button" class="film-embed-play">&#9654; play the 30-second Holmes film here</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- TISD-Edu-AI -->
                     <div class="project-item">
                         <!-- Uncomment when screenshot is ready (keep the button wrapper so it stays keyboard accessible):
@@ -384,6 +420,17 @@
                             </ul>
                         </div>
                         <div class="skill-category">
+                            <h3><span aria-hidden="true">&gt; </span>Media &amp; Open Source</h3>
+                            <ul role="list">
+                                <li>FFmpeg</li>
+                                <li>Blender (Python API)</li>
+                                <li>Audio: LUFS, 5.1/7.1, Binaural</li>
+                                <li>OpenTimelineIO</li>
+                                <li>MCP Servers</li>
+                                <li>PyPI Releases / Sphinx Docs</li>
+                            </ul>
+                        </div>
+                        <div class="skill-category">
                             <h3><span aria-hidden="true">&gt; </span>Web &amp; Backend</h3>
                             <ul role="list">
                                 <li>React 19</li>
@@ -391,6 +438,7 @@
                                 <li>Docker (Multi-stage)</li>
                                 <li>Node.js / Express</li>
                                 <li>WebSockets / SSE</li>
+                                <li>GitHub Actions (CI/CD)</li>
                             </ul>
                         </div>
                     </div>
