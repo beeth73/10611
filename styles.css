@@ -942,3 +942,12 @@ button.terminal-button {
     .project-tags li { border: 1px solid CanvasText; }
     .terminal-button, #thomas { forced-color-adjust: none; }
 }
+/* a project's film, loaded on click */
+.film-embed { margin-top: 0.9rem; aspect-ratio: 16 / 9; max-width: 560px; }
+.film-embed iframe { width: 100%; height: 100%; border: 0; border-radius: 4px; }
+.film-embed-play {
+    width: 100%; height: 100%; cursor: pointer; border-radius: 4px;
+    border: 1px dashed currentColor; background: transparent; color: inherit;
+    font: inherit; opacity: 0.85;
+}
+.film-embed-play:hover, .film-embed-play:focus-visible { opacity: 1; border-style: solid; }

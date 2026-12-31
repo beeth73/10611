@@ -615,4 +615,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    /* ── 15. FILM EMBEDS ─────────────────────────────────────────
+       A project's film plays in the page, but only after a click:
+       until then nothing is loaded from YouTube.
+       ─────────────────────────────────────────────────────────── */
+    document.querySelectorAll(".film-embed").forEach(box => {
+        const play = box.querySelector(".film-embed-play");
+        if (!play) return;
+        play.addEventListener("click", () => {
+            const frame = document.createElement("iframe");
+            frame.title = box.dataset.title || "Film (YouTube)";
+            frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = "strict-origin-when-cross-origin";
+            frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(box.dataset.video) +
+                        "?autoplay=1&playsinline=1&rel=0";
+            box.replaceChildren(frame);
+            frame.focus();
+        });
+    });
 }); // end DOMContentLoaded
