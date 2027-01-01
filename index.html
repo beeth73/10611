@@ -13,7 +13,7 @@
          Credly: cdn.credly.com (script-src) and www.credly.com (frame-src) -->
     <meta http-equiv="Content-Security-Policy" 
       content="default-src 'self'; 
-               script-src 'self' 'unsafe-inline' https://gc.zgo.at https://mapmyvisitors.com https://cdn.credly.com; 
+               script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at https://mapmyvisitors.com https://cdn.credly.com; 
                connect-src 'self' https://*.goatcounter.com; 
                style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
                font-src 'self' https://fonts.gstatic.com; 
@@ -45,9 +45,16 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
     <!-- anomalous traffic detected on node sentinel-node-01. investigate: /secret/ -->
+    <script>/* sense: a ?sense=off or ?sense=on link applies once, is remembered for this tab, then is removed from the address bar. Else the saved choice. Else off for reduced-motion, on for everyone else. */
+    (function(){var q=(location.search.match(/[?&]sense=(on|off)/)||[])[1],s=null,t=null;try{s=localStorage.getItem("sense")}catch(e){}
+    try{if(q)sessionStorage.setItem("sense",q);t=sessionStorage.getItem("sense")}catch(e){t=q||null}
+    var v=t||s,off=v?v==="off":(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if(off)document.documentElement.classList.add("sense-off");
+    if(q&&history.replaceState){try{history.replaceState(null,"",location.pathname+location.search.replace(/([?&])sense=(on|off)&?/,"$1").replace(/[?&]$/,"")+location.hash)}catch(e){}}})();</script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <canvas id="world" aria-hidden="true"></canvas>
     <!-- Skip link: first focusable element, jumps keyboard users past nav -->
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -86,6 +93,7 @@
             <a href="Bhushan_Ladgaonkar_Resume.pdf" class="resume-link" target="_blank" rel="noopener noreferrer">resume.pdf<span class="sr-only"> (PDF, opens in new tab)</span></a>
         </span>
     </nav>
+        <button type="button" id="sense-toggle" aria-pressed="true" title="Sense on: the world on fire, red. Sense off: the original blue.">sense: on</button>
         <div class="theme-switcher">
             <label class="switch">
                 <input type="checkbox" id="theme-toggle" role="switch" aria-label="Dark mode">
@@ -565,6 +573,7 @@
             <!-- Populated by script.js -->
         </div>
         <span id="quote-seed" class="quote-seed"></span>
+        <div id="sense-quote">"I see the world on fire." — Matt Murdock / Daredevil</div>
 
         <!-- Thomas the husky: controls are revealed by thomas.js (hidden if JS is off) -->
         <div id="thomas-controls" role="group" aria-label="Thomas the husky" hidden>
@@ -602,6 +611,7 @@
 
     <script src="script.js"></script>
     <script src="thomas.js" defer></script>
+    <script src="world.js" defer></script>
     <script data-goatcounter="https://beeth.goatcounter.com/count" async src="https://gc.zgo.at/count.js" defer></script>
     <!-- mapmyvisitors scripts are async so a slow response never freezes the page -->
     <!-- Visitor-map widget kept out of the layout, so it can never take space from the terminal -->
