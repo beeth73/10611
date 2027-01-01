@@ -644,7 +644,7 @@ section { margin-bottom: 4rem; }
 }
 
 /* Quote area — left side */
-#footer-quote {
+#footer-quote, #sense-quote {
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -951,3 +951,65 @@ button.terminal-button {
     font: inherit; opacity: 0.85;
 }
 .film-embed-play:hover, .film-embed-play:focus-visible { opacity: 1; border-style: solid; }
+
+/* ── the sense: wave.wasm simulated over the page (world.js). Toggle: header, "sense: on/off". ── */
+#world { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; mix-blend-mode: multiply; opacity: .9; }
+:root.dark-mode #world { mix-blend-mode: screen; opacity: .85; }
+:root:not(.dark-mode) #world, :root:not(.dark-mode) #sense-toggle { display: none !important; }   /* Daredevil sees only darkness: no sense in light mode */
+html.sense-off #world { display: none; }
+#sense-toggle { font: inherit; font-size: .8rem; background: none; border: 0; color: inherit; opacity: .75; cursor: pointer; padding: .3rem .5rem; margin-right: .5rem; white-space: nowrap; }
+#sense-toggle:hover { opacity: 1; color: var(--accent-color); }
+#sense-toggle[aria-pressed="true"] { color: var(--accent-color); opacity: 1; }
+
+/* ── sense ON = the whole site turns red. sense OFF = your original blue. ── */
+:root.dark-mode:not(.sense-off) {
+    --accent-color-light: #b3180a; --terminal-header-light: #e2d6c8; --bg-color-light: #f3ece3; --text-color-light: #1a0d09; --muted-color-light: #5f4f46;
+    --accent-color-dark: #ff4a2b; --terminal-header-dark: #150a08; --bg-color-dark: #050303; --text-color-dark: #efe4dc; --muted-color-dark: #aa9b92;
+}
+:root.dark-mode:not(.sense-off) .terminal-window { box-shadow: 0 0 0 1px rgba(255,74,43,.28), 0 0 110px -24px rgba(255,59,31,.5); }:root.dark-mode:not(.sense-off) .terminal-button.red { animation: heartbeat 2.9s infinite; }
+@keyframes heartbeat { 0%, 14%, 100% { box-shadow: 0 0 0 0 rgba(255,74,43,.75); transform: scale(1); } 7% { transform: scale(1.22); } 40% { box-shadow: 0 0 0 12px rgba(255,74,43,0); } }
+@media (prefers-reduced-motion: reduce) { .terminal-button.red { animation: none; } }
+#sense-toggle { flex: none; align-self: center; margin: 0 .9rem 0 auto; }
+@media (max-width: 768px) { #sense-toggle { position: absolute; top: .85rem; right: 4.6rem; margin: 0; } }
+
+/* ── legible with sense on: the fire lives BEHIND the text, text paints on a dimmed pane ── */
+:root.dark-mode:not(.sense-off) #world { z-index: -1; opacity: 1; }
+:root.dark-mode:not(.sense-off) #world { opacity: .95; }
+:root.dark-mode:not(.sense-off) .terminal-window { background-color: rgba(5,3,3,.7); background-color: color-mix(in srgb, var(--bg-color) 70%, transparent); }@media (max-width: 768px) {          /* phones have no margins, so let more fire through the pane */
+    :root.dark-mode:not(.sense-off) .terminal-window { background-color: rgba(5,3,3,.58); background-color: color-mix(in srgb, var(--bg-color) 58%, transparent); }}
+:root.dark-mode:not(.sense-off) .terminal-body p,
+:root.dark-mode:not(.sense-off) .terminal-body li,
+:root.dark-mode:not(.sense-off) .terminal-body a,
+:root.dark-mode:not(.sense-off) .terminal-body h2,
+:root.dark-mode:not(.sense-off) .terminal-body h3 { text-shadow: 0 0 6px var(--bg-color), 0 0 2px var(--bg-color); }
+/* filled buttons keep crisp text: no halo on anything with a solid accent background */
+:root.dark-mode:not(.sense-off) .terminal-body a.project-link,
+:root.dark-mode:not(.sense-off) .terminal-body a[class*="btn"],
+:root.dark-mode:not(.sense-off) .terminal-body a[class*="button"] { text-shadow: none; }
+
+/* sense: buttons match the outlined tags and nav; solid fill only on hover/focus */
+:root.dark-mode:not(.sense-off) .project-link {
+    background-color: transparent; color: var(--accent-color);
+    border: 1px solid var(--accent-color); border-radius: 4px;
+    font-weight: 600; letter-spacing: .02em;
+    box-shadow: 0 0 0 0 transparent, inset 0 0 14px -8px var(--accent-color);
+    transition: background-color .2s, color .2s, box-shadow .25s;
+}
+:root.dark-mode:not(.sense-off) .project-link:hover,
+:root.dark-mode:not(.sense-off) .project-link:focus-visible {
+    background-color: var(--accent-color); color: var(--bg-color);
+    box-shadow: 0 0 22px -4px var(--accent-color);
+}
+/* phones: the sense switch drops to the menu row so it never collides with the name */
+@media (max-width: 768px) { #sense-toggle { top: 3.4rem; right: 1rem; } }
+
+/* sense: project and certificate cards let the fire through (their solid fill blocked it) */
+:root.dark-mode:not(.sense-off) .project-item,
+:root.dark-mode:not(.sense-off) .certificate-card { background-color: rgba(21,10,8,.55); background-color: color-mix(in srgb, var(--terminal-header-color) 55%, transparent); backdrop-filter: none; }
+
+/* sense on: Matt's line replaces the seeded quote */
+#sense-quote { display: none; }
+@media (min-width: 769px) {
+    :root.dark-mode:not(.sense-off) #sense-quote { display: block; }
+    :root.dark-mode:not(.sense-off) #footer-quote, :root.dark-mode:not(.sense-off) #quote-seed { display: none; }
+}
