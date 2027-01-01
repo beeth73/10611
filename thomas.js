@@ -294,6 +294,12 @@
             "Helping fellow students with patents and taking research to market.",
             "Since April 2026, my amigo has helped protect student inventions."
         ]],
+        [/niveuler/, [
+            "niveuler is Bhushan's open-source Python library where a film is code.",
+            "One timeline cut on the beat, one FFmpeg encode, and the originals stay untouched.",
+            "Six releases on PyPI and 1,300+ tests. That's a well-trained library!",
+            "It made a 30-second Sherlock Holmes film, every picture drawn in Python."
+        ]],
         [/tisd/, [
             "TISD-Edu-AI is a tutor for Grades 1 to 10 that runs entirely on a Mac.",
             "It learned from 4,656 pages of NCERT and encyclopedia content. No data leaves!",
@@ -353,6 +359,9 @@
             "PyTorch, MLX, RAG and adversarial ML. TISD and gemma-m4-agent put them to work.",
             "Adversarial ML means studying how models get fooled, and defending them."
         ]],
+        [/^> media/, [
+            "FFmpeg, Blender and open-source releases. niveuler puts them to work."
+        ]],
         [/^> web/, [
             "React, Flask, Node, Docker and live streaming for the web side.",
             "gemma-m4-agent uses React with live token streaming."
@@ -395,7 +404,7 @@
         [/experience/, ["Internships at NetFortress and ONGC, plus an Innovation Council role.", "Where Bhushan has worked so far. Follow me!"]],
         [/skills/,     ["Languages, security, AI and web: Bhushan's toolbox.", "The tools my amigo uses, sorted into four piles."]],
         [/publications/, ["Bhushan's research on adversarial attacks against AI models.", "A published paper! This way."]],
-        [/projects/,   ["Local AI, a card-playing agent, a remote Kali box and more!", "The good stuff: things Bhushan has built."]],
+        [/projects/,   ["A film library, local AI, a card-playing agent and more!", "The good stuff: things Bhushan has built."]],
         [/certs/,      ["Cloud badges and security certificates. Click one to enlarge it.", "Proof of study: AWS, Google Cloud, Harvard CS50 and more."]],
         [/contact/,    ["GitHub, LinkedIn and email. Say hello!", "This is how to reach my amigo."]],
         [/blog/,       ["Bhushan's blog: tech deep-dives, cultural critiques and history.", "My amigo writes too! Off to the blog."]]
