@@ -1013,3 +1013,6 @@ html.sense-off #world { display: none; }
     :root.dark-mode:not(.sense-off) #sense-quote { display: block; }
     :root.dark-mode:not(.sense-off) #footer-quote, :root.dark-mode:not(.sense-off) #quote-seed { display: none; }
 }
+
+/* eight links: tighter spacing keeps the bar on one line on laptops */
+@media (min-width: 769px) and (max-width: 1719px) { nav a, .resume-link { margin-left: .75rem; } }
